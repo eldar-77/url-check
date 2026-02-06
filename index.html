@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Monitor — Weekly Uptime</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" type="module" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <div>
+                <h1>URL Monitor</h1>
+                <p class="subtitle">Мониторинг доступности и история за неделю</p>
+            </div>
+            <div class="status-badge" id="statusBadge" data-status="idle">
+                <span class="dot"></span>
+                <span class="label">Ожидание</span>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="card controls-card">
+                <h2>Настройки мониторинга</h2>
+                <div class="field-group">
+                    <label for="urlInput">URL для мониторинга</label>
+                    <input id="urlInput" type="url" placeholder="https://example.com" />
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="intervalSelect">Интервал проверки</label>
+                        <select id="intervalSelect">
+                            <option value="10000">10 секунд</option>
+                            <option value="30000" selected>30 секунд</option>
+                            <option value="60000">1 минута</option>
+                            <option value="300000">5 минут</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Управление</label>
+                        <div class="button-row">
+                            <button id="startBtn" class="btn primary">Запустить</button>
+                            <button id="stopBtn" class="btn" disabled>Остановить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-row secondary-row">
+                    <button id="showHistoryBtn" class="btn ghost">История за неделю</button>
+                    <button id="clearHistoryBtn" class="btn ghost danger">Очистить историю</button>
+                    <button id="exportCsvBtn" class="btn ghost">Экспорт CSV</button>
+                </div>
+
+                <div class="hint">
+                    История хранится локально в вашем браузере в течение 7 дней.
+                </div>
+            </section>
+
+            <section class="card charts-card">
+                <div class="card-header">
+                    <h2>История за неделю</h2>
+                    <div class="week-nav">
+                        <button id="prevWeekBtn" class="icon-btn" title="Предыдущая неделя">‹</button>
+                        <span id="weekLabel" class="week-label">Текущая неделя</span>
+                        <button id="nextWeekBtn" class="icon-btn" title="Следующая неделя" disabled>›</button>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-block">
+                        <h3>Доступность, % (по дням)</h3>
+                        <canvas id="uptimeChart"></canvas>
+                    </div>
+                    <div class="chart-block">
+                        <h3>Количество инцидентов</h3>
+                        <canvas id="incidentsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card details-card">
+                <div class="split">
+                    <div class="split-column">
+                        <h2>Журнал событий</h2>
+                        <div id="eventLog" class="event-log"></div>
+                    </div>
+                    <div class="split-column">
+                        <h2>Периоды недоступности</h2>
+                        <div id="downtimeList" class="downtime-list empty">Нет данных за выбранную неделю.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast" aria-live="polite"></div>
+    </div>
+</body>
+</html>
